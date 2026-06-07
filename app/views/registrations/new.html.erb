@@ -36,11 +36,13 @@
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
           <%= f.text_field :first_name,
             placeholder: "First Name",
-            class: "w-full rounded-xl border border-gray-300 px-4 py-3 text-sm" %>
+            autocomplete: "given-name",
+            class: "w-full rounded-xl border border-gray-300 px-4 py-3 text-base md:text-sm" %>
 
           <%= f.text_field :last_name,
             placeholder: "Last Name",
-            class: "w-full rounded-xl border border-gray-300 px-4 py-3 text-sm" %>
+            autocomplete: "family-name",
+            class: "w-full rounded-xl border border-gray-300 px-4 py-3 text-base md:text-sm" %>
 
           <div class="relative">
             <%= f.select :country,
@@ -51,7 +53,7 @@
                   action: "change->country-code#update",
                   "country-code-target": "country"
                 },
-                class: "w-full appearance-none rounded-xl border border-gray-300 px-4 py-3 pr-10 text-sm text-gray-500"
+                class: "w-full appearance-none rounded-xl border border-gray-300 px-4 py-3 pr-10 text-base text-gray-500 md:text-sm"
               } %>
 
             <svg
@@ -63,28 +65,31 @@
             </svg>
           </div>
 
-         <div class="grid grid-cols-[80px_minmax(0,1fr)] gap-3">
-          <%= f.telephone_field :country_code,
-            placeholder: "Code",
-            inputmode: "numeric",
-            autocomplete: "tel-country-code",
-            data: { "country-code-target": "code" },
-            class: "w-full rounded-xl border border-gray-300 px-4 py-3 text-base md:text-sm" %>
+          <div class="grid grid-cols-[90px_minmax(0,1fr)] gap-3 md:grid-cols-[80px_minmax(0,1fr)]">
+            <%= f.telephone_field :country_code,
+              placeholder: "Code",
+              inputmode: "numeric",
+              autocomplete: "tel-country-code",
+              data: { "country-code-target": "code" },
+              class: "w-full rounded-xl border border-gray-300 px-3 py-3 text-base md:px-4 md:text-sm" %>
 
-          <%= f.telephone_field :phone,
-            placeholder: "Phone",
-            inputmode: "numeric",
-            autocomplete: "tel",
-            class: "w-full min-w-0 rounded-xl border border-gray-300 px-4 py-3 text-base md:text-sm" %>
-        </div>
+            <%= f.telephone_field :phone,
+              placeholder: "Phone",
+              inputmode: "numeric",
+              autocomplete: "tel",
+              class: "w-full min-w-0 rounded-xl border border-gray-300 px-4 py-3 text-base md:text-sm" %>
+          </div>
 
           <%= f.email_field :email_address,
             placeholder: "Email",
-            class: "w-full rounded-xl border border-gray-300 px-4 py-3 text-sm" %>
+            autocomplete: "email",
+            inputmode: "email",
+            class: "w-full rounded-xl border border-gray-300 px-4 py-3 text-base md:text-sm" %>
 
           <%= f.password_field :password,
             placeholder: "Password",
-            class: "w-full rounded-xl border border-gray-300 px-4 py-3 text-sm" %>
+            autocomplete: "new-password",
+            class: "w-full rounded-xl border border-gray-300 px-4 py-3 text-base md:text-sm" %>
         </div>
 
         <div class="mt-5 flex items-start gap-3 text-xs text-gray-500">
@@ -103,7 +108,7 @@
 
         <div class="mt-7 flex justify-center">
           <%= f.submit "JOIN NOW",
-            class: "w-full cursor-pointer rounded-xl bg-green-600 px-6 py-3 text-sm font-bold text-white hover:bg-green-700 md:max-w-[260px]" %>
+            class: "w-full cursor-pointer rounded-xl bg-green-600 px-6 py-3 text-base font-bold text-white hover:bg-green-700 md:max-w-[260px] md:text-sm" %>
         </div>
       <% end %>
     </div>
