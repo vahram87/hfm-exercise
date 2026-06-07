@@ -1,100 +1,96 @@
 <%= turbo_frame_tag "modal_content" do %>
-  <h1 class="mb-6 text-center text-5xl font-normal uppercase text-white">
-    REGISTER
-  </h1>
+  <div class="flex max-h-[calc(100dvh-2rem)] w-screen max-w-full flex-col items-center overflow-y-auto overflow-x-hidden px-4 py-4">
+    <h1 class="mb-4 text-center text-4xl font-normal uppercase text-white sm:mb-6 sm:text-5xl">
+      REGISTER
+    </h1>
 
-  <div class="relative w-[calc(100vw-2rem)] max-w-3xl rounded-xl bg-white px-8 py-8 shadow-xl">
-    <h2 class="mb-8 text-center text-2xl font-bold">
-      Lorem ipsum dolor sit amet
-    </h2>
+    <div class="relative w-full max-w-3xl overflow-hidden rounded-xl bg-white px-5 py-6 shadow-xl sm:px-8 sm:py-8">
+      <button
+        type="button"
+        data-action="modal#close"
+        class="absolute right-4 top-3 text-2xl leading-none text-gray-500 hover:text-black">
+        ×
+      </button>
 
-    <% if @user.errors.any? %>
-      <div class="mb-6 rounded-md bg-red-50 p-4 text-sm text-red-700">
-        <ul class="list-disc pl-5">
-          <% @user.errors.full_messages.each do |message| %>
-            <li><%= message %></li>
-          <% end %>
-        </ul>
-      </div>
-    <% end %>
+      <h2 class="mb-6 pr-6 text-center text-2xl font-bold sm:mb-8">
+        Lorem ipsum dolor sit amet
+      </h2>
 
-    <%= form_with model: @user,
-      url: registrations_path,
-      data: {
-        controller: "country-code",
-        "country-code-codes-value": ISO3166::Country.all.each_with_object({}) { |c, h| h[c.alpha2] = c.country_code if c.country_code }.to_json
-      } do |f| %>
-
-      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <%= f.text_field :first_name,
-          placeholder: "First Name",
-          class: "w-full rounded-md border border-gray-400 px-3 py-2 text-sm" %>
-
-        <%= f.text_field :last_name,
-          placeholder: "Last Name",
-          class: "w-full rounded-md border border-gray-400 px-3 py-2 text-sm" %>
-
-        <div class="relative">
-          <%= f.select :country,
-            country_options,
-            { prompt: "Country" },
-            {
-              data: {
-                action: "change->country-code#update",
-                "country-code-target": "country"
-              },
-              class: "w-full appearance-none rounded-md border border-gray-400 px-3 py-2 pr-12 text-sm text-gray-500"
-            } %>
-
-          <svg
-            class="pointer-events-none absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-500"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-          </svg>
+      <% if @user.errors.any? %>
+        <div class="mb-6 rounded-md bg-red-50 p-4 text-sm text-red-700">
+          <ul class="list-disc pl-5">
+            <% @user.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
         </div>
+      <% end %>
 
-        <div class="grid grid-cols-[90px_minmax(0,1fr)] gap-3">
-          <%= f.number_field :country_code,
-            placeholder: "Code",
-            data: {
-              "country-code-target": "code"
-            },
+      <%= form_with model: @user,
+        url: registrations_path,
+        data: {
+          controller: "country-code",
+          "country-code-codes-value": ISO3166::Country.all.each_with_object({}) { |c, h| h[c.alpha2] = c.country_code if c.country_code }.to_json
+        } do |f| %>
+
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <%= f.text_field :first_name, placeholder: "First Name",
             class: "w-full rounded-md border border-gray-400 px-3 py-2 text-sm" %>
 
-          <%= f.text_field :phone,
-            placeholder: "Phone",
-            class: "w-full min-w-0 rounded-md border border-gray-400 px-3 py-2 text-sm" %>
+          <%= f.text_field :last_name, placeholder: "Last Name",
+            class: "w-full rounded-md border border-gray-400 px-3 py-2 text-sm" %>
+
+          <div class="relative">
+            <%= f.select :country, country_options, { prompt: "Country" },
+              {
+                data: {
+                  action: "change->country-code#update",
+                  "country-code-target": "country"
+                },
+                class: "w-full appearance-none rounded-md border border-gray-400 px-3 py-2 pr-12 text-sm text-gray-500"
+              } %>
+
+            <svg class="pointer-events-none absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-500"
+              fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+
+          <div class="grid grid-cols-[90px_minmax(0,1fr)] gap-3">
+            <%= f.number_field :country_code, placeholder: "Code",
+              data: { "country-code-target": "code" },
+              class: "w-full rounded-md border border-gray-400 px-3 py-2 text-sm" %>
+
+            <%= f.text_field :phone, placeholder: "Phone",
+              class: "w-full min-w-0 rounded-md border border-gray-400 px-3 py-2 text-sm" %>
+          </div>
+
+          <%= f.email_field :email_address, placeholder: "Email",
+            class: "w-full rounded-md border border-gray-400 px-3 py-2 text-sm" %>
+
+          <%= f.password_field :password, placeholder: "Password",
+            class: "w-full rounded-md border border-gray-400 px-3 py-2 text-sm" %>
         </div>
 
-        <%= f.email_field :email_address,
-          placeholder: "Email",
-          class: "w-full rounded-md border border-gray-400 px-3 py-2 text-sm" %>
+        <div class="mt-5 flex items-start gap-3 text-xs text-gray-400">
+          <%= f.check_box :terms_accepted,
+            { class: "mt-0.5 h-4 w-4 rounded border-gray-400" },
+            "1",
+            "0" %>
 
-        <%= f.password_field :password,
-          placeholder: "Password",
-          class: "w-full rounded-md border border-gray-400 px-3 py-2 text-sm" %>
-      </div>
+          <span>
+            I have read and accepted the
+            <a href="#" class="text-red-600">Privacy Policy</a>
+            and
+            <a href="#" class="text-red-600">Terms and Conditions</a>
+          </span>
+        </div>
 
-      <div class="mt-5 flex items-start gap-3 text-xs text-gray-400">
-        <%= f.check_box :terms_accepted,
-          { class: "mt-0.5 h-4 w-4 rounded border-gray-400" },
-          "1",
-          "0" %>
-
-        <span>
-          I have read and accepted the
-          <a href="#" class="text-red-600">Privacy Policy</a>
-          and
-          <a href="#" class="text-red-600">Terms and Conditions</a>
-        </span>
-      </div>
-
-      <div class="mt-8 flex justify-center">
-        <%= f.submit "JOIN NOW",
-          class: "w-full max-w-md cursor-pointer rounded-md bg-green-600 px-6 py-3 text-base font-bold text-white hover:bg-green-700" %>
-      </div>
-    <% end %>
+        <div class="mt-8 flex justify-center">
+          <%= f.submit "JOIN NOW",
+            class: "w-full cursor-pointer rounded-md bg-green-600 px-6 py-3 text-base font-bold text-white hover:bg-green-700 sm:max-w-md" %>
+        </div>
+      <% end %>
+    </div>
   </div>
 <% end %>
