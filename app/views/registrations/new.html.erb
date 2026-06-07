@@ -1,10 +1,10 @@
 <%= turbo_frame_tag "modal_content" do %>
-  <div class="flex min-h-[calc(100dvh-7rem)] w-full flex-col items-center overflow-x-hidden px-4 pb-24 pt-10 md:justify-center md:pt-0">
-    <h1 class="mb-10 text-center text-4xl font-normal uppercase text-white md:mb-6 md:text-5xl">
+  <div class="flex w-full flex-col items-center overflow-x-hidden px-4 pb-10 pt-10 md:pt-16">
+    <h1 class="mb-10 text-center text-4xl font-normal uppercase text-white md:text-5xl">
       REGISTER
     </h1>
 
-    <div class="relative w-full max-w-[740px] rounded-sm bg-white px-8 py-7 shadow-xl md:px-12 md:py-8">
+    <div class="relative w-full max-w-[740px] rounded-xl bg-white px-6 py-6 shadow-xl md:px-10 md:py-8">
       <button
         type="button"
         data-action="modal#close auth-buttons#showBoth"
@@ -17,7 +17,7 @@
       </h2>
 
       <% if @user.errors.any? %>
-        <div class="mb-5 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+        <div class="mb-5 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
           <ul class="list-disc pl-5">
             <% @user.errors.full_messages.each do |message| %>
               <li><%= message %></li>
@@ -36,11 +36,11 @@
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
           <%= f.text_field :first_name,
             placeholder: "First Name",
-            class: "w-full rounded border border-gray-400 px-3 py-2 text-sm" %>
+            class: "w-full rounded-xl border border-gray-300 px-4 py-3 text-sm" %>
 
           <%= f.text_field :last_name,
             placeholder: "Last Name",
-            class: "w-full rounded border border-gray-400 px-3 py-2 text-sm" %>
+            class: "w-full rounded-xl border border-gray-300 px-4 py-3 text-sm" %>
 
           <div class="relative">
             <%= f.select :country,
@@ -51,7 +51,7 @@
                   action: "change->country-code#update",
                   "country-code-target": "country"
                 },
-                class: "w-full appearance-none rounded border border-gray-400 px-3 py-2 pr-10 text-sm text-gray-500"
+                class: "w-full appearance-none rounded-xl border border-gray-300 px-4 py-3 pr-10 text-sm text-gray-500"
               } %>
 
             <svg
@@ -63,24 +63,24 @@
             </svg>
           </div>
 
-          <div class="grid grid-cols-[70px_minmax(0,1fr)] gap-3">
+          <div class="grid grid-cols-[80px_minmax(0,1fr)] gap-3">
             <%= f.number_field :country_code,
               placeholder: "Code",
               data: { "country-code-target": "code" },
-              class: "w-full rounded border border-gray-400 px-3 py-2 text-sm" %>
+              class: "w-full rounded-xl border border-gray-300 px-4 py-3 text-sm" %>
 
             <%= f.text_field :phone,
               placeholder: "Phone",
-              class: "w-full min-w-0 rounded border border-gray-400 px-3 py-2 text-sm" %>
+              class: "w-full min-w-0 rounded-xl border border-gray-300 px-4 py-3 text-sm" %>
           </div>
 
           <%= f.email_field :email_address,
             placeholder: "Email",
-            class: "w-full rounded border border-gray-400 px-3 py-2 text-sm" %>
+            class: "w-full rounded-xl border border-gray-300 px-4 py-3 text-sm" %>
 
           <%= f.password_field :password,
             placeholder: "Password",
-            class: "w-full rounded border border-gray-400 px-3 py-2 text-sm" %>
+            class: "w-full rounded-xl border border-gray-300 px-4 py-3 text-sm" %>
         </div>
 
         <div class="mt-5 flex items-start gap-3 text-xs text-gray-500">
@@ -99,7 +99,7 @@
 
         <div class="mt-7 flex justify-center">
           <%= f.submit "JOIN NOW",
-            class: "w-full max-w-[260px] cursor-pointer rounded bg-green-600 px-6 py-3 text-sm font-bold text-white hover:bg-green-700" %>
+            class: "w-full cursor-pointer rounded-xl bg-green-600 px-6 py-3 text-sm font-bold text-white hover:bg-green-700 md:max-w-[260px]" %>
         </div>
       <% end %>
     </div>
