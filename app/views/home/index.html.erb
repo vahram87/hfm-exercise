@@ -1,0 +1,41 @@
+<header class="bg-black">
+  <div class="mx-auto flex h-28 max-w-7xl items-center justify-between px-8">
+
+    <div>
+      <%= image_tag "logo.png", class: "h-16 w-auto" %>
+    </div>
+
+    <% if authenticated? %>
+      <%= button_to "Logout",
+          session_path,
+          method: :delete,
+          class: "rounded-md bg-red-600 px-4 py-2 text-white hover:bg-red-700" %>
+    <% else %>
+      <div data-controller="auth-buttons" class="flex items-center gap-4">
+        <%= link_to "Login",
+          new_session_path,
+          data: {
+            turbo_frame: "modal_content",
+            action: "click->auth-buttons#showRegisterOnly",
+            auth_buttons_target: "loginButton"
+          },
+          class: "rounded border border-red-600 px-8 py-2 text-white hover:bg-red-600/10" %>
+
+        <%= link_to "Register",
+          new_registration_path,
+          data: {
+            turbo_frame: "modal_content",
+            action: "click->auth-buttons#showLoginOnly",
+            auth_buttons_target: "registerButton"
+          },
+          class: "rounded bg-green-600 px-8 py-2 font-semibold text-white hover:bg-green-700" %>
+      </div>
+    <% end %>
+
+  </div>
+</header>
+
+<div
+  class="min-h-[calc(100vh-7rem)] bg-cover bg-center"
+  style="background-image: linear-gradient(rgba(0,0,0,0.93), rgba(0,0,0,0.93)), url('<%= asset_path("background.jpg") %>');">
+</div>

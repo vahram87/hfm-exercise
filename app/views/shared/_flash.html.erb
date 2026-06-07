@@ -1,0 +1,19 @@
+<% flash.each do |type, message| %>
+  <div
+    data-controller="flash"
+    class="
+      fixed left-1/2 top-6 z-50
+      flex min-w-[350px] -translate-x-1/2 items-center justify-between
+      rounded-lg px-6 py-4 text-white shadow-xl
+      <%= type.to_s == 'notice' ? 'bg-green-600' : 'bg-red-600' %>
+    ">
+
+    <span><%= message %></span>
+
+    <button
+      data-action="click->flash#close"
+      class="ml-4 text-xl leading-none opacity-80 hover:opacity-100">
+      ×
+    </button>
+  </div>
+<% end %>

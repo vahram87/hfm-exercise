@@ -1,0 +1,21 @@
+<% password_digest = BCrypt::Password.create("password") %>
+
+one:
+  email_address: one@example.com
+  password_digest: <%= password_digest %>
+  first_name: Vahram
+  last_name: Tsaturyan
+  country: AM
+  country_code: 374
+  phone: "99123456"
+  terms_accepted: true
+
+two:
+  email_address: two@example.com
+  password_digest: <%= password_digest %>
+  first_name: Max
+  last_name: Mustermann
+  country: DE
+  country_code: 49
+  phone: "15123456789"
+  terms_accepted: true

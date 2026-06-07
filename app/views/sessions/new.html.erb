@@ -1,0 +1,33 @@
+<%= turbo_frame_tag "modal_content" do %>
+  <h1 class="mb-6 text-center text-5xl font-normal uppercase text-white">
+    LOGIN
+  </h1>
+  <div class="relative w-[calc(100vw-2rem)] max-w-md rounded-xl bg-white px-6 py-6 shadow-xl">
+    <h2 class="mb-6 text-center text-2xl font-bold">
+      Lorem ipsum dolor sit amet
+    </h2>
+
+    <% if flash.now[:alert].present? || flash[:alert].present? %>
+      <div class="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <%= flash.now[:alert] || flash[:alert] %>
+      </div>
+    <% end %>
+
+    <%= form_with url: session_path do |f| %>
+      <div class="space-y-4">
+        <%= f.email_field :email_address,
+          placeholder: "Email",
+          class: "w-full rounded-md border border-gray-400 px-4 py-2 text-base" %>
+
+        <%= f.password_field :password,
+          placeholder: "Password",
+          class: "w-full rounded-md border border-gray-400 px-4 py-2 text-base" %>
+
+        <div class="pt-3">
+          <%= f.submit "LOGIN",
+            class: "w-full cursor-pointer rounded-md bg-red-600 px-6 py-3 text-lg font-bold text-white hover:bg-red-700" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %>
