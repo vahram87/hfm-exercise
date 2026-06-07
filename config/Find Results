@@ -1,0 +1,10 @@
+Searching 141 files for ""build:css": "npx @tailwindcss/cli -i ./"
+
+~/Desktop/hfm-exercise/package.json:
+    7    "scripts": {
+    8      "build": "esbuild app/javascript/*.* --bundle --sourcemap --format=esm --outdir=app/assets/builds --public-path=/assets",
+    9:     "build:css": "tailwindcss -i ./app/assets/stylesheets/application.tailwind.css -o ./app/assets/builds/application.css --minify"
+   10    },
+   11    "dependencies": {
+
+1 match in 1 file
