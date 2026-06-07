@@ -1,23 +1,23 @@
 <%= turbo_frame_tag "modal_content" do %>
-  <div class="flex max-h-[calc(100dvh-2rem)] w-screen max-w-full flex-col items-center overflow-y-auto overflow-x-hidden px-4 py-4">
-    <h1 class="mb-4 text-center text-4xl font-normal uppercase text-white sm:mb-6 sm:text-5xl">
+  <div class="flex min-h-[calc(100dvh-7rem)] w-full flex-col items-center justify-start overflow-x-hidden px-4 pb-24 pt-6 md:min-h-0 md:justify-center md:p-0">
+    <h1 class="mb-6 text-center text-4xl font-normal uppercase text-white md:text-5xl">
       LOGIN
     </h1>
 
-    <div class="relative w-full max-w-md rounded-xl bg-white px-5 py-6 shadow-xl sm:px-8 sm:py-8">
+    <div class="relative w-full max-w-[370px] rounded-sm bg-white px-8 py-7 shadow-xl">
       <button
         type="button"
-        data-action="modal#close"
-        class="absolute right-4 top-3 text-2xl leading-none text-gray-500 hover:text-black">
+        data-action="modal#close auth-buttons#showBoth"
+        class="absolute right-4 top-4 text-2xl leading-none text-gray-500 hover:text-black">
         ×
       </button>
 
-      <h2 class="mb-6 pr-6 text-center text-xl font-bold sm:text-2xl">
+      <h2 class="mb-6 pr-6 text-center text-xl font-bold">
         Lorem ipsum dolor sit amet
       </h2>
 
       <% if flash.now[:alert].present? || flash[:alert].present? %>
-        <div class="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div class="mb-4 rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
           <%= flash.now[:alert] || flash[:alert] %>
         </div>
       <% end %>
@@ -26,14 +26,16 @@
         <div class="space-y-4">
           <%= f.email_field :email_address,
             placeholder: "Email",
-            class: "w-full rounded-md border border-gray-400 px-3 py-2 text-sm sm:px-4 sm:text-base" %>
+            class: "w-full rounded border border-gray-400 px-3 py-2 text-sm" %>
 
           <%= f.password_field :password,
             placeholder: "Password",
-            class: "w-full rounded-md border border-gray-400 px-3 py-2 text-sm sm:px-4 sm:text-base" %>
+            class: "w-full rounded border border-gray-400 px-3 py-2 text-sm" %>
 
-          <%= f.submit "LOGIN",
-            class: "mt-3 w-full cursor-pointer rounded-md bg-red-600 px-6 py-3 text-base font-bold text-white hover:bg-red-700 sm:text-lg" %>
+          <div class="pt-4">
+            <%= f.submit "LOGIN",
+              class: "w-full cursor-pointer rounded bg-red-600 px-6 py-3 text-sm font-bold text-white hover:bg-red-700" %>
+          </div>
         </div>
       <% end %>
     </div>

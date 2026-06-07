@@ -1,7 +1,7 @@
 <dialog
   data-modal-target="dialog"
   data-action="click->modal#backdropClose"
-  class="m-auto h-[100dvh] w-screen max-w-full overflow-y-auto overflow-x-hidden bg-transparent p-0">
+  class="m-auto max-h-[100dvh] w-screen max-w-full overflow-y-auto overflow-x-hidden bg-transparent p-0 md:w-auto">
 
   <%= turbo_frame_tag "modal_content",
     data: { action: "turbo:frame-load->modal#open" } do %>
