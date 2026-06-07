@@ -63,16 +63,20 @@
             </svg>
           </div>
 
-          <div class="grid grid-cols-[80px_minmax(0,1fr)] gap-3">
-            <%= f.number_field :country_code,
-              placeholder: "Code",
-              data: { "country-code-target": "code" },
-              class: "w-full rounded-xl border border-gray-300 px-4 py-3 text-sm" %>
+         <div class="grid grid-cols-[80px_minmax(0,1fr)] gap-3">
+          <%= f.telephone_field :country_code,
+            placeholder: "Code",
+            inputmode: "numeric",
+            autocomplete: "tel-country-code",
+            data: { "country-code-target": "code" },
+            class: "w-full rounded-xl border border-gray-300 px-4 py-3 text-base md:text-sm" %>
 
-            <%= f.telephone_field :phone,
-              placeholder: "Phone",
-              class: "w-full min-w-0 rounded-xl border border-gray-300 px-4 py-3 text-sm" %>
-          </div>
+          <%= f.telephone_field :phone,
+            placeholder: "Phone",
+            inputmode: "numeric",
+            autocomplete: "tel",
+            class: "w-full min-w-0 rounded-xl border border-gray-300 px-4 py-3 text-base md:text-sm" %>
+        </div>
 
           <%= f.email_field :email_address,
             placeholder: "Email",
